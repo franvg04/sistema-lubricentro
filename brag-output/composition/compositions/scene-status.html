@@ -1,0 +1,56 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .status-layout { height: 100%; }
+    #status-search { left: 0; top: 0; width: 470px; height: 340px; }
+    #status-card { left: 498px; right: 0; top: 0; height: 640px; border-top: 7px solid var(--positive); padding: 34px; }
+    #status-search .actions { gap: 8px; flex-wrap: nowrap; }
+    #status-search .button { flex: none; padding: 14px 10px; font-size: 28px; white-space: nowrap; }
+    #status-search .qr-button { min-width: 0; }
+    .search-caption { margin: 0 0 24px; color: var(--dim); font-size: 32px; line-height: 1.28; }
+    .status-head { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .status-flags { display: flex; align-items: center; gap: 14px; }
+    .status-days { position: relative; margin: 25px 0 18px; color: var(--positive); font: 700 66px/.98 var(--display); text-transform: uppercase; }
+    .progress { height: 18px; overflow: hidden; border-radius: 999px; background: var(--line); }
+    .progress-fill { position: relative; width: 100%; height: 100%; border-radius: inherit; background: var(--positive); transform-origin: left center; }
+    .progress-labels { display: flex; justify-content: space-between; margin: 12px 0 22px; color: var(--dim); font: 600 28px/1.1 var(--body); }
+    .status-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  </style>
+  <div id="root" class="scene" data-composition-id="scene-status" data-width="1920" data-height="1080">
+    <div class="scene-bg" data-layout-ignore=""></div>
+    <header class="app-header">
+      <div class="brand"><img class="brand-logo" src="assets/brand/logo.svg" alt="Marca de Ficha de Service"><div><strong class="brand-name">Ficha de Service</strong><span class="brand-subtitle">Lubricentro</span></div></div>
+      <nav class="tabs" aria-label="Vistas"><span class="tab active">Cliente</span><span class="tab">Taller</span></nav>
+    </header>
+    <main class="app-main status-layout">
+      <section id="status-search" class="panel clip" data-start="0" data-duration="4" data-track-index="1">
+        <span class="eyebrow">Tu patente</span>
+        <div class="plate-input" style="margin-top:18px"><span class="typed-value">AB123CD</span></div>
+        <div class="actions"><span class="button button-primary">Consultar</span><span class="button button-secondary qr-button">Escanear QR</span></div>
+      </section>
+      <section id="status-card" class="panel clip" data-start="0" data-duration="4" data-track-index="1">
+        <div class="status-head">
+          <span class="plate"><span class="plate-country">ARGENTINA</span><span class="plate-value">AB 123 CD</span></span>
+          <div class="status-flags"><span class="badge demo-badge">Datos de ejemplo</span><span class="badge badge-ok">Próximo</span></div>
+        </div>
+        <h2 id="status-days" class="status-days">Faltan 12 días para tu próximo service</h2>
+        <div class="progress"><div id="status-progress" class="progress-fill"></div></div>
+        <div class="progress-labels"><span>16/09/2026</span><span>87% del ciclo</span><span>16/12/2026</span></div>
+        <div class="status-tiles">
+          <div class="tile"><span class="tile-label">Último service</span><strong class="tile-value">16/09/2026</strong></div>
+          <div class="tile"><span class="tile-label">Km del último</span><strong class="tile-value">120.000</strong></div>
+          <div class="tile"><span class="tile-label">Próxima fecha</span><strong class="tile-value">16/12/2026</strong></div>
+          <div class="tile"><span class="tile-label">Próximo km</span><strong class="tile-value">126.000</strong></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>
+    const tlStatus = gsap.timeline({ paused: true });
+    tlStatus.fromTo("#status-search", { x: -24, opacity: 0.68 }, { x: 0, opacity: 1, duration: 0.42, ease: "power4.out" }, 0.04);
+    tlStatus.fromTo("#status-card", { scale: 0.985, opacity: 0.72 }, { scale: 1, opacity: 1, duration: 0.48, ease: "power4.out" }, 0.08);
+    tlStatus.fromTo("#status-days", { y: 16, opacity: 0.68 }, { y: 0, opacity: 1, duration: 0.36, ease: "power3.out" }, 1.74);
+    tlStatus.fromTo("#status-progress", { scaleX: 0 }, { scaleX: 0.87, duration: 0.72, ease: "power2.out" }, 1.82);
+    window.__timelines["scene-status"] = tlStatus;
+  </script>
+</template>

@@ -1,0 +1,181 @@
+<!doctype html>
+<html
+  lang="es"
+  data-resolution="landscape"
+  data-composition-variables='[
+    {"id":"color-ground","type":"color","label":"Fondo","default":"#0c0d0f"},
+    {"id":"color-text","type":"color","label":"Texto","default":"#f3f0e9"},
+    {"id":"color-accent","type":"color","label":"Acento","default":"#ff6600"},
+    {"id":"color-positive","type":"color","label":"Estado positivo","default":"#3ec27a"},
+    {"id":"font-display","type":"string","label":"Tipografía de títulos","default":"\"Barlow Condensed\""},
+    {"id":"font-body","type":"string","label":"Tipografía de texto","default":"Inter"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/runtime/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: Inter;
+        src: url("assets/fonts/inter-latin-wght-normal.woff2") format("woff2");
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+          U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+          U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: Inter;
+        src: url("assets/fonts/inter-latin-ext-wght-normal.woff2") format("woff2");
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: block;
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+          U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+          U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
+          U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: "Barlow Condensed";
+        src: url("assets/fonts/barlow-condensed-latin-700-normal.woff2") format("woff2");
+        font-style: normal;
+        font-weight: 700;
+        font-display: block;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+          U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+          U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Barlow Condensed";
+        src: url("assets/fonts/barlow-condensed-latin-ext-700-normal.woff2") format("woff2");
+        font-style: normal;
+        font-weight: 700;
+        font-display: block;
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+          U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+          U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
+          U+2C60-2C7F, U+A720-A7FF;
+      }
+      :root {
+        --ground: var(--color-ground, #0c0d0f);
+        --card: #16181c;
+        --card2: #1d2025;
+        --line: #272a31;
+        --line2: #3a3f48;
+        --ink: var(--color-text, #f3f0e9);
+        --dim: #9a9fa8;
+        --accent: var(--color-accent, #ff6600);
+        --positive: var(--color-positive, #3ec27a);
+        --negative: #ff5a4d;
+        --display: var(--font-display, "Barlow Condensed"), sans-serif;
+        --body: var(--font-body, Inter), system-ui, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--ground);
+        color: var(--ink);
+        font-family: var(--body);
+      }
+      #root, .scene { position: absolute; inset: 0; }
+      .clip { position: absolute; }
+      #scene-hook, #scene-query, #scene-status, #scene-history, #scene-next { left: 0; top: 0; width: 1920px; height: 1080px; }
+      audio.clip { left: 0; top: 0; width: 1px; height: 1px; opacity: 0; }
+      .scene-bg {
+        position: absolute;
+        inset: 0;
+        background-color: var(--ground);
+        background-image:
+          radial-gradient(ellipse at 23% 47%, rgba(255,102,0,.17), transparent 54%),
+          linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+        background-size: auto, 44px 44px, 44px 44px;
+        mask-image: linear-gradient(to bottom, #000 0%, #000 56%, transparent 94%);
+      }
+      .app-header {
+        position: absolute;
+        z-index: 2;
+        left: 140px;
+        right: 140px;
+        top: 64px;
+        height: 92px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 5px solid transparent;
+        border-image: repeating-linear-gradient(-45deg, var(--accent) 0 14px, #101113 14px 28px) 1;
+        padding-bottom: 12px;
+      }
+      .brand { display: flex; align-items: center; gap: 18px; }
+      .brand-logo { width: 66px; height: 66px; border-radius: 12px; }
+      .brand-name {
+        display: block;
+        color: var(--ink);
+        font: 700 38px/1 var(--display);
+        letter-spacing: .8px;
+        text-transform: uppercase;
+      }
+      .brand-subtitle {
+        display: block;
+        margin-top: 5px;
+        color: var(--dim);
+        font-size: 28px;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+      }
+      .tabs { display: flex; gap: 8px; padding: 7px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); }
+      .tab { padding: 12px 26px; border-radius: 999px; color: var(--dim); font-size: 28px; font-weight: 700; }
+      .tab.active { background: var(--accent); color: #111; }
+      .app-main { position: absolute; left: 140px; right: 140px; top: 204px; bottom: 92px; }
+      .panel { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 40px; box-shadow: 0 22px 60px rgba(0,0,0,.28); }
+      .eyebrow { display: block; color: var(--accent); font-size: 30px; font-weight: 700; letter-spacing: 2.2px; text-transform: uppercase; }
+      .title { margin: 22px 0 18px; color: var(--ink); font: 700 86px/.94 var(--display); letter-spacing: .5px; text-transform: uppercase; }
+      .copy { color: var(--dim); font-size: 32px; line-height: 1.34; }
+      .label { display: block; margin: 22px 0 8px; color: var(--dim); font-size: 28px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+      .plate-input { display: flex; align-items: center; min-height: 78px; padding: 8px 22px; border: 3px solid #0b0b0b; border-radius: 10px; background: #f6f6f1; color: #0b0b0b; font: 700 52px/1 var(--display); letter-spacing: 8px; }
+      .plate-placeholder { color: #8f8f88; }
+      .actions { display: flex; gap: 14px; margin-top: 18px; }
+      .button { min-height: 74px; padding: 16px 28px; border: 0; border-radius: 12px; font: 700 30px/1.05 var(--body); }
+      .button-primary { background: var(--accent); color: #111; }
+      .button-secondary { border: 1px solid var(--line2); background: transparent; color: var(--ink); }
+      .info-title { margin: 0 0 26px; color: var(--accent); font: 700 54px/.98 var(--display); text-transform: uppercase; }
+      .steps { display: grid; gap: 28px; list-style: none; margin: 0; padding: 0; }
+      .step { display: flex; align-items: center; gap: 22px; min-height: 92px; }
+      .step-number { flex: none; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: var(--accent); color: #111; font: 700 36px/1 var(--display); }
+      .step-title { color: var(--ink); font-size: 34px; font-weight: 700; }
+      .step-copy { margin-top: 4px; color: var(--dim); font-size: 28px; line-height: 1.2; }
+      .plate { display: inline-flex; flex-direction: column; min-width: 264px; overflow: hidden; border: 3px solid #0b0b0b; border-radius: 11px; background: #f6f6f1; box-shadow: 0 6px 20px rgba(0,0,0,.3); text-align: center; }
+      .plate-country { display: block; padding: 4px; background: #1d4ed8; color: white; font-size: 28px; font-weight: 700; letter-spacing: 4px; line-height: 1; }
+      .plate-value { display: block; padding: 6px 14px; color: #0b0b0b; font: 700 54px/1 var(--display); letter-spacing: 4px; }
+      .badge { display: inline-flex; align-items: center; min-height: 50px; padding: 8px 18px; border: 1px solid currentColor; border-radius: 999px; color: var(--accent); font-size: 28px; font-weight: 700; letter-spacing: .7px; text-transform: uppercase; white-space: nowrap; }
+      .badge-ok { color: var(--positive); }
+      .demo-badge { border-color: rgba(255,102,0,.55); background: rgba(255,102,0,.1); color: #ff9a5c; }
+      .tile { min-height: 108px; padding: 18px 22px; border: 1px solid var(--line); border-radius: 14px; background: #101215; }
+      .tile-label { display: block; margin-bottom: 6px; color: var(--dim); font-size: 28px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; }
+      .tile-value { display: block; color: var(--ink); font: 700 40px/1.02 var(--display); }
+      .qr-button { min-width: 310px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="20" data-width="1920" data-height="1080">
+      <div id="scene-hook" class="clip" data-composition-id="scene-hook" data-composition-src="compositions/scene-hook.html" data-start="0" data-duration="3" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="scene-query" class="clip" data-composition-id="scene-query" data-composition-src="compositions/scene-query.html" data-start="3" data-duration="4" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="scene-status" class="clip" data-composition-id="scene-status" data-composition-src="compositions/scene-status.html" data-start="7" data-duration="4" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="scene-history" class="clip" data-composition-id="scene-history" data-composition-src="compositions/scene-history.html" data-start="11" data-duration="4" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="scene-next" class="clip" data-composition-id="scene-next" data-composition-src="compositions/scene-next.html" data-start="15" data-duration="5" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <audio id="music-bed" class="clip" data-start="0" data-duration="20" data-track-index="10" data-volume="0.28" data-fade-in="0.45" data-fade-out="1.1" src="assets/music/happy-beats-business-moves-vol-12-by-ende-dot-app.mp3"></audio>
+      <audio id="sfx-query" class="clip" data-start="5.14" data-duration="0.06" data-track-index="11" data-volume="0.62" src="assets/sfx/ui/click2.ogg"></audio>
+      <audio id="sfx-result" class="clip" data-start="8.66" data-duration="0.18" data-track-index="11" data-volume="0.66" src="assets/sfx/impact/impactSoft_medium_001.ogg"></audio>
+      <audio id="sfx-next" class="clip" data-start="17.43" data-duration="0.06" data-track-index="11" data-volume="0.62" src="assets/sfx/interface/click_003.ogg"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

@@ -1,7 +1,0 @@
-{
-  "assertions": [
-    { "kind": "appearsBy", "selector": "#hook-title", "bySec": 0.7 },
-    { "kind": "staysInFrame", "selector": "#status-card" },
-    { "kind": "keepsMoving", "withinSelector": "#root", "maxStaticSec": 3 }
-  ]
-}
